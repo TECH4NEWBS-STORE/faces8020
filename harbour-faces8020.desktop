@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+X-Nemo-Application-Type=silica-qt5
+Name=Faces
+Comment=Clock faces for the front screen of the Callback 8020
+Icon=harbour-faces8020
+Exec=/usr/bin/sailfish-qml harbour-faces8020
+
+# The front screen's settings belong to the home screen; the sandbox hides them.
+[X-Sailjail]
+Sandboxing=Disabled
+OrganizationName=org.faces8020
+ApplicationName=harbour-faces8020

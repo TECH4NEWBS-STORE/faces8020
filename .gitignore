@@ -1,0 +1,7 @@
+dist/
+qml/images/
+qml/Themes.js
+qml/Version.js
+test/app/
+test/out/
+__pycache__/
