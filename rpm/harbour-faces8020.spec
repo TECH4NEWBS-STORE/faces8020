@@ -1,6 +1,6 @@
 Name:       harbour-faces8020
 Summary:    Clock faces for the front screen of the Commodore Callback 8020
-Version:    0.8.0
+Version:    0.9.0
 Release:    1
 License:    MIT and OFL-1.1
 BuildArch:  noarch
@@ -22,7 +22,7 @@ Requires:   dconf
 
 %description
 Faces8020 ("Faces" on the phone) changes the front screen of the Commodore
-Callback 8020: fifty-five ready-made faces, and settings for the layout, font,
+Callback 8020: sixty ready-made faces, and settings for the layout, font,
 colors, time and date format, battery and more. Nothing in the system is
 modified; removing the package brings the original screen back.
 
@@ -40,7 +40,7 @@ cp -r face %{buildroot}%{_datadir}/%{name}/face/%{version}
 # update. Those paths must keep working, or every face loses its fonts and layouts: add each
 # published version to this list, for good. Files are linked one by one, because rpm cannot replace
 # a folder by a link.
-for old in 0.6.0 0.7.0 0.7.1; do
+for old in 0.6.0 0.7.0 0.7.1 0.8.0; do
   (cd face && find . -type f) | sed 's|^\./||' | while read -r f; do
     up=$(dirname "$f" | sed -e 's|^\.$||' -e 's|[^/][^/]*|..|g')
     mkdir -p "%{buildroot}%{_datadir}/%{name}/face/$old/$(dirname "$f")"
@@ -80,6 +80,9 @@ fi
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Tue Dec 29 2026 Faces8020 - 0.9.0-1
+- Five faces that play their own little arcade game: Hedge Maze, Mole Hill, Road Trip, Duck Crossing and Jelly Nebula
+
 * Tue Dec 29 2026 Faces8020 - 0.8.0-1
 - New faces: Marooned (a castaway on a desert island), Aquarium, Departures, Sonar and Editor
 

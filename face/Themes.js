@@ -75,7 +75,12 @@ var LAYOUTS = [
     { id: "aquarium", name: "Aquarium" },
     { id: "departures", name: "Departures" },
     { id: "sonar", name: "Sonar" },
-    { id: "editor", name: "Text editor" }
+    { id: "editor", name: "Text editor" },
+    { id: "hedge", name: "Hedge maze" },
+    { id: "mole", name: "Mole hill" },
+    { id: "roadtrip", name: "Road trip" },
+    { id: "ducks", name: "Duck crossing" },
+    { id: "jellies", name: "Jelly nebula" }
 ]
 
 var COLORS = [
@@ -186,7 +191,12 @@ var PRESETS = [
     { id: "aquarium", name: "Aquarium", layout: "aquarium", font: "clean", fg: "#ffffff", accent: "#ffa000", bg: "#081030", batt: "percent" },
     { id: "departures", name: "Departures", layout: "departures", font: "mono", fg: "#ffffff", accent: "#ffd800", bg: "#181c20", zero: true, batt: "percent" },
     { id: "sonar", name: "Sonar", layout: "sonar", font: "mono", fg: "#ffffff", accent: "#30e040", bg: "#000000", zero: true, batt: "icon" },
-    { id: "editor", name: "Editor", layout: "editor", font: "terminal", fg: "#e8ecf0", accent: "#ffd800", bg: "#181c20", zero: true, batt: "percent" }
+    { id: "editor", name: "Editor", layout: "editor", font: "terminal", fg: "#e8ecf0", accent: "#ffd800", bg: "#181c20", zero: true, batt: "percent" },
+    { id: "hedge", name: "Hedge Maze", layout: "hedge", font: "pixel", fg: "#ffe8c0", accent: "#ffa000", bg: "#062010", zero: true, batt: "icon" },
+    { id: "mole", name: "Mole Hill", layout: "mole", font: "seventies", fg: "#ffffff", accent: "#ff50a8", bg: "#200838", batt: "icon" },
+    { id: "roadtrip", name: "Road Trip", layout: "roadtrip", font: "future", fg: "#ffe8c0", accent: "#ff6010", bg: "#200838", batt: "percent" },
+    { id: "ducks", name: "Duck Crossing", layout: "ducks", font: "clean", fg: "#ffffff", accent: "#ffd800", bg: "#062010", batt: "icon" },
+    { id: "jellies", name: "Jelly Nebula", layout: "jellies", font: "8bit", fg: "#ffffff", accent: "#60ffc0", bg: "#081030", zero: true, batt: "blocks" }
 ]
 
 function complete(t) {

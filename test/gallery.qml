@@ -10,10 +10,11 @@ import "app/face/test/layouts/Codes.js" as C
 import "app/face/test/layouts/Island.js" as I
 import "app/face/test/layouts/Planets.js" as Pl
 import "app/face/test/layouts/Blocks.js" as B
+import "app/face/test/layouts/Cabinet.js" as G
 // Every face, every font in every layout, calls, and the face as lipstick would run it (no sample data).
 Item {
     id: root
-    width: 1056; height: 2300
+    width: 1056; height: 2624
     property var cells: []
     Grid {
         columns: 8; spacing: 4
@@ -60,7 +61,7 @@ Item {
         }
         function test_fontsa() { fonts(0, 3) }
         function test_fontsb() { fonts(3, 6) }
-        function test_fontsc() { fonts(6, 10) }
+        function test_fontsc() { fonts(6, 11) }
         function fonts(from, to) {
             for (var part = from; part < to; part++) {
                 var c = []
@@ -109,7 +110,7 @@ Item {
         }
         function test_motion() {     // things move while the screen is lit and stand still when it is dark
             root.cells = []
-            live.active = true; var f = live.item, what = { pong: "n", snake: "n", amp: "n", swirl: "turn", arcade: "tick", starship: "tick", guru: "on", life: "n", epoch: "unix", blinken: "tick", dungeon: "n", defrag: "n", scope: "n", daylight: "n", cassette: "n", teletext: "tick", orrery: "n", morse: "n", lander: "t", marooned: "f", aquarium: "n", departures: "n", sonar: "n", editor: "n" }
+            live.active = true; var f = live.item, what = { hedge: "n", mole: "n", roadtrip: "n", ducks: "n", jellies: "n", pong: "n", snake: "n", amp: "n", swirl: "turn", arcade: "tick", starship: "tick", guru: "on", life: "n", epoch: "unix", blinken: "tick", dungeon: "n", defrag: "n", scope: "n", daylight: "n", cassette: "n", teletext: "tick", orrery: "n", morse: "n", lander: "t", marooned: "f", aquarium: "n", departures: "n", sonar: "n", editor: "n" }
             for (var l in what) { f.previewTheme = { layout: l }; compare(f.t.layout, l); moves(f, f.layoutItem, what[l], l) }
             f.previewTheme = { layout: "crossbar" }; moves(f, findChild(f, "wave"), "t", "PS3 wave")
             f.previewTheme = { layout: "handheld" }; moves(f, findChild(f, "wave"), "t", "PSP wave")
@@ -171,6 +172,40 @@ Item {
             live.active = true; live.item.previewTheme = { layout: "marooned" }; live.item.sample = { battery: 80, signal: 4, missed: 0, others: 0, media: "", time: new Date(2026, 6, 9, 13, 0) }
             verify(live.item.layoutItem.act !== "dance"); live.item.sample = { battery: 80, signal: 4, missed: 0, others: 0, media: "A - B", time: new Date(2026, 6, 9, 13, 0) }
             compare(live.item.layoutItem.act, "dance"); live.active = false
+        }
+        function test_hedge() { game("hedge") }
+        function test_mole() { game("mole") }
+        function test_roadtrip() { game("roadtrip") }
+        function test_ducks() { game("ducks") }
+        function test_jellies() {
+            game("jellies")
+            for (var i = 0; i < 600; i++) { var t = G.shot(i + 50); if (t.m === 23) verify(G.jelly(t.i, i + 51)[2] && !G.jelly(t.i, i + 50)[2], "bubble meets jelly " + i) }
+        }
+        function game(g) {
+            var calls = 0, most = 0, bad = "", c = { fillStyle: "", fillRect: function (x, y, w, h) { calls++; if (!(isFinite(x) && isFinite(y) && w > 0 && h > 0) || !this.fillStyle) bad = [x, y, w, h, this.fillStyle].join() } }
+            {
+                for (var run = 0; run < 24; run++) {
+                    var o = { hour: run, minute: run * 7 % 60, day: 40 + run, battery: 50, waiting: run % 3 * 5 }, s = G.start(g, o), done = 0, seed = s.seed, duck = s.duck
+                    for (var f = 0; f < 1500; f++) {
+                        if (f % 25 === 0) o.minute = (o.minute + 1) % 60
+                        G.tick(g, s, o)
+                        if (f % 10 === 0) { calls = 0; G.paint(g, c, s, o); most = Math.max(most, calls); verify(calls > 30 && calls < 1100, g + " " + calls); compare(bad, "", g + " " + f) }
+                        if (g === "hedge") { verify(s.open[s.mouse] && s.open[s.cat] && s.mouse !== s.cat, "caught in " + s.seed); if (s.seed !== seed) { done++; seed = s.seed } }
+                        if (g === "ducks") {
+                            if (s.duck !== duck) { done++; duck = s.duck }
+                            for (var i = 0; i <= duck.kids; i++) { var p = duck.p - i * 8, at = G.where(p, duck.x); if (p < 0 || p >= 80) continue
+                                s.cars.forEach(function (a) { var l = G.LANES[a.lane]; verify(!(at[1] - 1 > l.y + 3 && at[1] - 1 < l.y + 12 && a.x < at[0] + 4 && a.x + G.RIDES[l.kind].w > at[0]), "duck " + i + " hit in lane " + a.lane + " run " + run + " f " + f) }) }
+                        }
+                    }
+                    if (g === "hedge" || g === "ducks") verify(done > 0, g + " " + run + " gets there")
+                }
+            }
+        }
+        function test_cabinet() {
+            var cells = []
+            ;["hedge", "mole", "roadtrip", "ducks", "jellies"].forEach(function (g) { var p = T.PRESETS.filter(function (p) { return p.id === g })[0]
+                ;[1, 60, 130, 210, 300, 420, 555, 700].forEach(function (n, i) { cells.push({ t: p, s: { n: n, battery: 80, signal: 4, missed: 0, others: i, media: i === 5 ? "Ada - Long song title here" : "", time: new Date(2026, 6, 9, 5 + i * 2, i * 8) } }) }) })
+            snap("cabinet", cells)
         }
         function test_codes() {
             compare(C.ohms("1042"), "10.4k"); compare(C.ohms("0000"), "0"); compare(C.ohms("2359"), "235G"); compare(C.ohms("0007"), "0"); compare(C.ohms("0120"), "12"); compare(C.ohms("1003"), "100k")

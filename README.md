@@ -2,7 +2,7 @@
 
 <h1 align="center">Faces8020</h1>
 
-Clock faces for the front screen of the Commodore Callback 8020 (Sailfish OS). Fifty-five ready-made faces, and
+Clock faces for the front screen of the Commodore Callback 8020 (Sailfish OS). Sixty ready-made faces, and
 settings for everything on them. On the phone the app is called **Faces**; the package is `harbour-faces8020`.
 Tested on a real Callback 8020 (version 0.6.0).
 
@@ -15,7 +15,7 @@ From the **App Store** ([Store8020](https://github.com/TECH4NEWBS-STORE/store802
 [latest release](https://github.com/TECH4NEWBS-STORE/faces8020/releases/latest) and open it on the phone (Settings → Untrusted software allowed).
 
 ## What you can change
-51 layouts, 12 fonts, clock size, text, second and background color, 9 backdrops, 12/24-hour time, leading zero,
+56 layouts, 12 fonts, clock size, text, second and background color, 9 backdrops, 12/24-hour time, leading zero,
 date format, battery style, signal bars, notification counts and the song that is playing. Changing a built-in face
 makes your own copy of it. A ringing call always takes over the screen with the caller's name and number.
 
@@ -34,6 +34,7 @@ This relies on how Sailfish OS 5.3 works today; an OS update could change it.
 ## Build / test
 - `./build.sh` → `dist/harbour-faces8020-<version>-1.noarch.rpm` (podman)
 - `test/run.sh`: the app and every face, headless in Qt 5.6 with stand-ins for the phone's modules; pictures in `test/out`
+  (`test/run.sh cab` runs only the parts whose name starts with `cab`)
 - `test/rpm.sh`: install, update and remove the RPM with a fake dconf
 - `test/update.sh`: replaces the package under a face that is still running. After each release, add its version to the list in
   the spec so its folder keeps working
