@@ -4,6 +4,7 @@
 
 Clock faces for the front screen of the Commodore Callback 8020 (Sailfish OS). Forty-two ready-made faces, and
 settings for everything on them. On the phone the app is called **Faces**; the package is `harbour-faces8020`.
+Tested on a real Callback 8020.
 
 ![The faces](screenshots/faces.png)
 
