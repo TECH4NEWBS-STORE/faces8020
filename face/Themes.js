@@ -70,7 +70,12 @@ var LAYOUTS = [
     { id: "calendar", name: "Month" },
     { id: "morse", name: "Morse lamp" },
     { id: "blocks", name: "Falling blocks" },
-    { id: "lander", name: "Moon lander" }
+    { id: "lander", name: "Moon lander" },
+    { id: "marooned", name: "Marooned" },
+    { id: "aquarium", name: "Aquarium" },
+    { id: "departures", name: "Departures" },
+    { id: "sonar", name: "Sonar" },
+    { id: "editor", name: "Text editor" }
 ]
 
 var COLORS = [
@@ -176,7 +181,12 @@ var PRESETS = [
     { id: "calendar", name: "Calendar", layout: "calendar", font: "clean", fg: "#000000", accent: "#ff2020", bg: "#ffffff", batt: "icon" },
     { id: "morse", name: "Morse", layout: "morse", font: "deco", fg: "#ffe8c0", accent: "#ffa000", bg: "#380810", batt: "icon" },
     { id: "blocks", name: "Blocks", layout: "blocks", font: "8bit", fg: "#ffffff", accent: "#20e0ff", bg: "#181c20", zero: true, batt: "icon" },
-    { id: "lander", name: "Lander", layout: "lander", font: "terminal", fg: "#ffffff", accent: "#30e040", bg: "#000000", zero: true, batt: "percent" }
+    { id: "lander", name: "Lander", layout: "lander", font: "terminal", fg: "#ffffff", accent: "#30e040", bg: "#000000", zero: true, batt: "percent" },
+    { id: "marooned", name: "Marooned", layout: "marooned", font: "clean", fg: "#ffffff", accent: "#ff6010", bg: "#4890e8", batt: "icon" },
+    { id: "aquarium", name: "Aquarium", layout: "aquarium", font: "clean", fg: "#ffffff", accent: "#ffa000", bg: "#081030", batt: "percent" },
+    { id: "departures", name: "Departures", layout: "departures", font: "mono", fg: "#ffffff", accent: "#ffd800", bg: "#181c20", zero: true, batt: "percent" },
+    { id: "sonar", name: "Sonar", layout: "sonar", font: "mono", fg: "#ffffff", accent: "#30e040", bg: "#000000", zero: true, batt: "icon" },
+    { id: "editor", name: "Editor", layout: "editor", font: "terminal", fg: "#e8ecf0", accent: "#ffd800", bg: "#181c20", zero: true, batt: "percent" }
 ]
 
 function complete(t) {

@@ -15,4 +15,4 @@ one() {
   n=$(magick compare -metric AE "$d/out/stale.png" "$d/out/fresh.png" null: 2>&1 | cut -d' ' -f1)
   if [ $r = 0 ] && [ "$n" = 0 ] && ! grep -qE 'Cannot load|No such file' "$d/log"; then echo "ok   $1 -> $V: a running face survives the update"; else echo "FAIL $1 -> $V: exit $r, $n pixels differ"; grep -E 'FAIL|Cannot|rror' "$d/log" | head -5; return 1; fi
 }
-one 0.6.0 & a=$!; one 0.7.0 & b=$!; bad=0; wait $a || bad=1; wait $b || bad=1; exit $bad
+one 0.6.0 & a=$!; one 0.7.0 & b=$!; one 0.7.1 & c=$!; bad=0; wait $a || bad=1; wait $b || bad=1; wait $c || bad=1; exit $bad

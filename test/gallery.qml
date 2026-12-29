@@ -7,12 +7,13 @@ import "app/face/test/layouts/Sky.js" as Sky
 import "app/face/test/layouts/Dungeon.js" as D
 import "app/face/test/layouts/Punch.js" as P
 import "app/face/test/layouts/Codes.js" as C
+import "app/face/test/layouts/Island.js" as I
 import "app/face/test/layouts/Planets.js" as Pl
 import "app/face/test/layouts/Blocks.js" as B
 // Every face, every font in every layout, calls, and the face as lipstick would run it (no sample data).
 Item {
     id: root
-    width: 1056; height: 2140
+    width: 1056; height: 2300
     property var cells: []
     Grid {
         columns: 8; spacing: 4
@@ -59,7 +60,7 @@ Item {
         }
         function test_fontsa() { fonts(0, 3) }
         function test_fontsb() { fonts(3, 6) }
-        function test_fontsc() { fonts(6, 9) }
+        function test_fontsc() { fonts(6, 10) }
         function fonts(from, to) {
             for (var part = from; part < to; part++) {
                 var c = []
@@ -108,7 +109,7 @@ Item {
         }
         function test_motion() {     // things move while the screen is lit and stand still when it is dark
             root.cells = []
-            live.active = true; var f = live.item, what = { pong: "n", snake: "n", amp: "n", swirl: "turn", arcade: "tick", starship: "tick", guru: "on", life: "n", epoch: "unix", blinken: "tick", dungeon: "n", defrag: "n", scope: "n", daylight: "n", cassette: "n", teletext: "tick", orrery: "n", morse: "n", lander: "t" }
+            live.active = true; var f = live.item, what = { pong: "n", snake: "n", amp: "n", swirl: "turn", arcade: "tick", starship: "tick", guru: "on", life: "n", epoch: "unix", blinken: "tick", dungeon: "n", defrag: "n", scope: "n", daylight: "n", cassette: "n", teletext: "tick", orrery: "n", morse: "n", lander: "t", marooned: "f", aquarium: "n", departures: "n", sonar: "n", editor: "n" }
             for (var l in what) { f.previewTheme = { layout: l }; compare(f.t.layout, l); moves(f, f.layoutItem, what[l], l) }
             f.previewTheme = { layout: "crossbar" }; moves(f, findChild(f, "wave"), "t", "PS3 wave")
             f.previewTheme = { layout: "handheld" }; moves(f, findChild(f, "wave"), "t", "PSP wave")
@@ -147,6 +148,29 @@ Item {
             compare(t("London", u(2026, 2, 29, 1)), "02:00"); compare(t("Berlin", u(2026, 9, 25, 1)), "02:00"); compare(t("Berlin", u(2026, 9, 25, 0, 59)), "02:59")
             compare(t("Sydney", u(2026, 3, 4, 15, 59)), "02:59"); compare(t("Sydney", u(2026, 3, 4, 16)), "02:00"); compare(t("Sydney", u(2026, 9, 3, 16)), "03:00")
             compare(Sky.clock(0, u(2026, 0, 1, 0, 5), true), "UTC 12:05a")
+        }
+        function test_island() {
+            // every frame of every act draws something, with real numbers, in every kind of light
+            var calls = 0, bad = "", c = { fillStyle: "", fillRect: function (x, y, w, h) { calls++; if (!(isFinite(x) && isFinite(y) && w > 0 && h > 0) || !this.fillStyle || String(this.fillStyle).indexOf("NaN") >= 0) bad = [x, y, w, h, this.fillStyle].join() } }
+            for (var act in I.LENGTH) for (var f = 0; f < I.LENGTH[act]; f++) {
+                calls = 0; var o = { act: act, f: f, n: f, hour: f % 24 + 0.5, moon: f / 80 % 1, battery: 50, waiting: 12, hat: f % 2, fireworks: true }; I.paint(c, o)
+                verify(calls > 60 && calls < 900, act + " " + calls); I.paintBack(c, o); compare(bad, "", act + " " + f)
+            }
+            var seen = {}, day = { battery: 80, hour: 12, waiting: 0 }
+            for (f = 0; f < 60; f++) { act = I.choose(f, day); verify(I.LENGTH[act] > 0); seen[act] = true }
+            compare(Object.keys(seen).length, I.DAY.length)
+            compare(I.choose(4, { battery: 80, hour: 12, music: true }), "dance"); compare(I.choose(4, { battery: 9, hour: 12 }), "tired"); compare(I.choose(3, { battery: 80, hour: 12, waiting: 2 }), "bottle")
+            verify(I.NIGHT.indexOf(I.choose(5, { battery: 80, hour: 23 })) >= 0)
+            var cells = [], k = 0
+            for (act in I.LENGTH) [0.12, 0.45, 0.9].forEach(function (u) {
+                var night = ["sleep", "stars", "fire"].indexOf(act) >= 0
+                cells.push({ t: { layout: "marooned", batt: "icon" }, s: { act: act, f: Math.floor(I.LENGTH[act] * u), n: k++, battery: act === "tired" ? 9 : 80, charging: act === "charge", signal: 4, missed: 0, others: act === "bottle" ? 3 : 0,
+                             media: act === "dance" ? "Rob Hubbard - Commando" : "", time: new Date(2026, u > 0.8 && act === "stars" ? 11 : 6, u > 0.8 && act === "stars" ? 31 : 9, night ? 23 : act === "juggle" ? 19 : act === "jog" ? 6 : 13, 20) } }) })
+            snap("island", cells)
+            // music starting makes him dance at once
+            live.active = true; live.item.previewTheme = { layout: "marooned" }; live.item.sample = { battery: 80, signal: 4, missed: 0, others: 0, media: "", time: new Date(2026, 6, 9, 13, 0) }
+            verify(live.item.layoutItem.act !== "dance"); live.item.sample = { battery: 80, signal: 4, missed: 0, others: 0, media: "A - B", time: new Date(2026, 6, 9, 13, 0) }
+            compare(live.item.layoutItem.act, "dance"); live.active = false
         }
         function test_codes() {
             compare(C.ohms("1042"), "10.4k"); compare(C.ohms("0000"), "0"); compare(C.ohms("2359"), "235G"); compare(C.ohms("0007"), "0"); compare(C.ohms("0120"), "12"); compare(C.ohms("1003"), "100k")
