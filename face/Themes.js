@@ -62,7 +62,15 @@ var LAYOUTS = [
     { id: "daylight", name: "World daylight" },
     { id: "defrag", name: "Day defrag" },
     { id: "scope", name: "Oscilloscope" },
-    { id: "punchcard", name: "Punch card" }
+    { id: "punchcard", name: "Punch card" },
+    { id: "resistor", name: "Resistor" },
+    { id: "cassette", name: "Cassette" },
+    { id: "teletext", name: "Teletext" },
+    { id: "orrery", name: "Orrery" },
+    { id: "calendar", name: "Month" },
+    { id: "morse", name: "Morse lamp" },
+    { id: "blocks", name: "Falling blocks" },
+    { id: "lander", name: "Moon lander" }
 ]
 
 var COLORS = [
@@ -160,7 +168,15 @@ var PRESETS = [
     { id: "daylight", name: "Daylight", layout: "daylight", font: "clean", fg: "#ffffff", accent: "#60ffc0", bg: "#103060", batt: "icon" },
     { id: "defrag", name: "Defrag", layout: "defrag", font: "terminal", fg: "#ffffff", accent: "#20e0ff", bg: "#0000a0", zero: true, batt: "percent" },
     { id: "scope", name: "Scope", layout: "scope", font: "mono", fg: "#20e0ff", accent: "#ffd800", bg: "#181c20", zero: true, batt: "percent" },
-    { id: "punchcard", name: "Punch Card", layout: "punchcard", font: "terminal", fg: "#ffe8c0", accent: "#ffe8c0", bg: "#062010", zero: true, batt: "percent" }
+    { id: "punchcard", name: "Punch Card", layout: "punchcard", font: "terminal", fg: "#ffe8c0", accent: "#ffe8c0", bg: "#062010", zero: true, batt: "percent" },
+    { id: "resistor", name: "Resistor", layout: "resistor", font: "clean", fg: "#ffffff", accent: "#ffd800", bg: "#062010", batt: "icon" },
+    { id: "cassette", name: "Mixtape", layout: "cassette", font: "seventies", fg: "#ffe8c0", accent: "#ff6010", bg: "#301808", batt: "percent" },
+    { id: "teletext", name: "Teletext", layout: "teletext", font: "terminal", fg: "#ffffff", accent: "#ffd800", bg: "#000000", zero: true, batt: "percent" },
+    { id: "orrery", name: "Orrery", layout: "orrery", font: "thin", fg: "#ffffff", accent: "#a0c8ff", bg: "#000000", pattern: "stars", batt: "icon" },
+    { id: "calendar", name: "Calendar", layout: "calendar", font: "clean", fg: "#000000", accent: "#ff2020", bg: "#ffffff", batt: "icon" },
+    { id: "morse", name: "Morse", layout: "morse", font: "deco", fg: "#ffe8c0", accent: "#ffa000", bg: "#380810", batt: "icon" },
+    { id: "blocks", name: "Blocks", layout: "blocks", font: "8bit", fg: "#ffffff", accent: "#20e0ff", bg: "#181c20", zero: true, batt: "icon" },
+    { id: "lander", name: "Lander", layout: "lander", font: "terminal", fg: "#ffffff", accent: "#30e040", bg: "#000000", zero: true, batt: "percent" }
 ]
 
 function complete(t) {

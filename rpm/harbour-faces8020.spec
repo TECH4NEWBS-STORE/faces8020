@@ -1,6 +1,6 @@
 Name:       harbour-faces8020
 Summary:    Clock faces for the front screen of the Commodore Callback 8020
-Version:    0.6.0
+Version:    0.7.0
 Release:    1
 License:    MIT and OFL-1.1
 BuildArch:  noarch
@@ -22,8 +22,8 @@ Requires:   dconf
 
 %description
 Faces8020 ("Faces" on the phone) changes the front screen of the Commodore
-Callback 8020: forty-two ready-made faces, and settings for the layout, font,
-colours, time and date format, battery and more. Nothing in the system is
+Callback 8020: fifty ready-made faces, and settings for the layout, font,
+colors, time and date format, battery and more. Nothing in the system is
 modified; removing the package brings the original screen back.
 
 %prep
@@ -69,6 +69,9 @@ fi
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Tue Dec 29 2026 Faces8020 - 0.7.0-1
+- Fifty faces: Resistor, Mixtape, Teletext, Orrery, Calendar, Morse, Blocks and Lander are new
+
 * Tue Dec 29 2026 Faces8020 - 0.6.0-1
 - New faces: Dungeon, Daylight (day and night map, world clocks), Defrag (your day as a disk), Scope (live processor and memory) and Punch Card
 

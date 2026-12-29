@@ -6,10 +6,13 @@ import "app/face/test/layouts/Nerd.js" as N
 import "app/face/test/layouts/Sky.js" as Sky
 import "app/face/test/layouts/Dungeon.js" as D
 import "app/face/test/layouts/Punch.js" as P
+import "app/face/test/layouts/Codes.js" as C
+import "app/face/test/layouts/Planets.js" as Pl
+import "app/face/test/layouts/Blocks.js" as B
 // Every face, every font in every layout, calls, and the face as lipstick would run it (no sample data).
 Item {
     id: root
-    width: 1056; height: 1970
+    width: 1056; height: 2140
     property var cells: []
     Grid {
         columns: 8; spacing: 4
@@ -50,11 +53,13 @@ Item {
             for (var i = 0; i < 12; i++) c.push({ t: T.PRESETS[6], s: { battery: 50, signal: 3, missed: 0, others: i % 2, time: new Date(2026, 0, 1, 11, i * 5) } })
             T.PATTERNS.forEach(function (p) { c.push({ t: { pattern: p.id, bg: "#081030" }, s: plain }) })
             T.BATTERIES.forEach(function (p) { c.push({ t: { batt: p.id, size: "s", signal: false, date: "none" }, s: charge }) })
+            ;[2, 20, 50, 58].forEach(function (x) { c.push({ t: { layout: "lander", font: "terminal", accent: "#30e040" }, s: { battery: 50, signal: 3, missed: 0, others: 0, sec: x, time: new Date(2026, 0, 1, 11, 7) } }) })
+            ;[12, 30, 48, 66].forEach(function (x) { c.push({ t: { layout: "blocks", font: "8bit" }, s: { battery: 50, signal: 3, missed: 0, others: 0, step: x, time: new Date(2026, 0, 1, 12, 38) } }) })
             snap("words", c)
         }
         function test_fontsa() { fonts(0, 3) }
         function test_fontsb() { fonts(3, 6) }
-        function test_fontsc() { fonts(6, 8) }
+        function test_fontsc() { fonts(6, 9) }
         function fonts(from, to) {
             for (var part = from; part < to; part++) {
                 var c = []
@@ -98,12 +103,12 @@ Item {
             verify(String(item[p]) !== String(first), name + " moves")
             f.lit = false; wait(30)
             var still = item[p]
-            wait(["guru", "starship", "epoch", "blinken"].indexOf(name) >= 0 ? 1300 : 700)
+            wait(["guru", "starship", "epoch", "blinken", "teletext"].indexOf(name) >= 0 ? 1300 : 700)
             compare(String(item[p]), String(still), name + " stops")
         }
         function test_motion() {     // things move while the screen is lit and stand still when it is dark
             root.cells = []
-            live.active = true; var f = live.item, what = { pong: "n", snake: "n", amp: "n", swirl: "turn", arcade: "tick", starship: "tick", guru: "on", life: "n", epoch: "unix", blinken: "tick", dungeon: "n", defrag: "n", scope: "n", daylight: "n" }
+            live.active = true; var f = live.item, what = { pong: "n", snake: "n", amp: "n", swirl: "turn", arcade: "tick", starship: "tick", guru: "on", life: "n", epoch: "unix", blinken: "tick", dungeon: "n", defrag: "n", scope: "n", daylight: "n", cassette: "n", teletext: "tick", orrery: "n", morse: "n", lander: "t" }
             for (var l in what) { f.previewTheme = { layout: l }; compare(f.t.layout, l); moves(f, f.layoutItem, what[l], l) }
             f.previewTheme = { layout: "crossbar" }; moves(f, findChild(f, "wave"), "t", "PS3 wave")
             f.previewTheme = { layout: "handheld" }; moves(f, findChild(f, "wave"), "t", "PSP wave")
@@ -142,6 +147,44 @@ Item {
             compare(t("London", u(2026, 2, 29, 1)), "02:00"); compare(t("Berlin", u(2026, 9, 25, 1)), "02:00"); compare(t("Berlin", u(2026, 9, 25, 0, 59)), "02:59")
             compare(t("Sydney", u(2026, 3, 4, 15, 59)), "02:59"); compare(t("Sydney", u(2026, 3, 4, 16)), "02:00"); compare(t("Sydney", u(2026, 9, 3, 16)), "03:00")
             compare(Sky.clock(0, u(2026, 0, 1, 0, 5), true), "UTC 12:05a")
+        }
+        function test_codes() {
+            compare(C.ohms("1042"), "10.4k"); compare(C.ohms("0000"), "0"); compare(C.ohms("2359"), "235G"); compare(C.ohms("0007"), "0"); compare(C.ohms("0120"), "12"); compare(C.ohms("1003"), "100k")
+            compare([0,1,2,3,4,5,6,7,8,9].map(C.morse).join(" "), "----- .---- ..--- ...-- ....- ..... -.... --... ---.. ----.")
+            compare(C.keying("5").length, 5 + 5 + 2 + 4); compare(C.keying("0").filter(function (x) { return x === 0 }).length, 15)
+            var m = C.month(2026, 11, 1); compare(m[0], 0); compare(m[1], 1); compare(m[31], 31); compare(m[32], 0)      // Tuesday 1 December
+            m = C.month(2026, 11, 0); compare(m[2], 1); m = C.month(2028, 1, 1); compare(m.filter(Boolean).length, 29)
+            m = C.month(2026, 7, 1); compare(m[5], 1); compare(m[35], 31)                                              // six weeks
+        }
+        function test_planets() {
+            function lon(i, y, mo, d, h) { return Pl.where(i, new Date(Date.UTC(y, mo, d, h || 0)))[0] }
+            function apart(a, b) { var x = Math.abs(a - b) % 360; return Math.min(x, 360 - x) }
+            verify(apart(lon(2, 2026, 2, 20, 15), 180) < 0.6)                  // Earth at the equinox
+            verify(apart(lon(2, 2026, 2, 20, 15) + 180, Sky.sun(new Date(Date.UTC(2026, 2, 20, 15)))[0]) < 1)
+            verify(apart(lon(2, 2025, 0, 16), lon(3, 2025, 0, 16)) < 1.5)       // Mars at opposition
+            verify(apart(lon(2, 2024, 11, 7, 21), lon(4, 2024, 11, 7, 21)) < 1) // Jupiter too
+            verify(apart(lon(2, 2025, 8, 21, 6), lon(5, 2025, 8, 21, 6)) < 1)   // and Saturn
+            verify(apart(lon(2, 2012, 5, 6, 1), lon(1, 2012, 5, 6, 1)) < 0.5)   // Venus in front of the sun
+            verify(apart(lon(2, 2019, 10, 11, 15), lon(0, 2019, 10, 11, 15)) < 0.5)     // Mercury too
+            fuzzyCompare(Pl.delay(3, new Date(Date.UTC(2025, 0, 12))), 5.35, 0.1)       // Mars 0.642 AU away
+        }
+        function test_blocks() {     // the pieces make the digit, and each can fall into place
+            B.DIGITS.forEach(function (ps, d) {
+                var full = {}, cells = 0
+                ps.forEach(function (p) {
+                    verify(B.COLORS[p[0]] !== undefined); compare(p[1].length, 8)
+                    for (var i = 0; i < 8; i += 2) for (var y = 0; y <= p[1][i + 1]; y++) verify(!full[p[1][i] + "," + y], "digit " + d)
+                    for (i = 0; i < 8; i += 2) { full[p[1][i] + "," + p[1][i + 1]] = true; cells++ }
+                })
+                var g = N.GLYPHS["" + d]
+                for (var y = 0; y < 10; y++) for (var x = 0; x < 6; x++) compare(!!full[x + "," + y], g[y >> 1].charAt(x >> 1) === "#", "digit " + d)
+                verify(ps.length * 6 + 6 + 20 <= 110)
+            })
+            live.active = true; live.item.sample = null; live.item.previewTheme = { layout: "blocks" }; var f = live.item.layoutItem
+            live.item.lit = false; live.item.lit = true; compare(f.n, 0)
+            for (var ms = 0; ms < 9000 && f.n < f.done; ms += 50) wait(50)
+            compare(f.n, f.done)
+            live.active = false
         }
         function test_punch() {
             function h(c) { return P.holes(c).join() }
