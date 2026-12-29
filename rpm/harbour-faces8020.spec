@@ -1,6 +1,6 @@
 Name:       harbour-faces8020
 Summary:    Clock faces for the front screen of the Commodore Callback 8020
-Version:    0.7.0
+Version:    0.7.1
 Release:    1
 License:    MIT and OFL-1.1
 BuildArch:  noarch
@@ -36,6 +36,17 @@ mkdir -p %{buildroot}%{_datadir}/%{name}/face
 cp -r qml %{buildroot}%{_datadir}/%{name}/
 # Lipstick caches QML by path, so each version of the face gets its own folder.
 cp -r face %{buildroot}%{_datadir}/%{name}/face/%{version}
+# The home screen or an open Faces app may go on running from an earlier version's folder after an
+# update. Those paths must keep working, or every face loses its fonts and layouts: add each
+# published version to this list, for good. Files are linked one by one, because rpm cannot replace
+# a folder by a link.
+for old in 0.6.0 0.7.0; do
+  (cd face && find . -type f) | sed 's|^\./||' | while read -r f; do
+    up=$(dirname "$f" | sed -e 's|^\.$||' -e 's|[^/][^/]*|..|g')
+    mkdir -p "%{buildroot}%{_datadir}/%{name}/face/$old/$(dirname "$f")"
+    ln -s "${up:+$up/}../%{version}/$f" "%{buildroot}%{_datadir}/%{name}/face/$old/$f"
+  done
+done
 install -D -m 644 %{name}.desktop %{buildroot}%{_datadir}/applications/%{name}.desktop
 for s in 86 108 128 172 256; do
   install -D -m 644 icons/$s.png %{buildroot}%{_datadir}/icons/hicolor/${s}x${s}/apps/%{name}.png
@@ -69,6 +80,10 @@ fi
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Tue Dec 29 2026 Faces8020 - 0.7.1-1
+- Fixes blank faces and wrong letters after an update while Faces or the front screen was still running the old version
+- Faces notices when it has been updated and closes, ready to be opened again
+
 * Tue Dec 29 2026 Faces8020 - 0.7.0-1
 - Fifty faces: Resistor, Mixtape, Teletext, Orrery, Calendar, Morse, Blocks and Lander are new
 

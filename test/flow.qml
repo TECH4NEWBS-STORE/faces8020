@@ -23,6 +23,8 @@ Item {
             // an older version of the face was in use: it moves to this version's folder
             Dconf.set(T.VIEW_KEY, T.OUR_PREFIX + "face/0.0.1/Face.qml"); Dconf.set(T.KEY, JSON.stringify(T.complete(T.PRESETS[1])))
             app.active = true; wait(400)
+            app.item.closeAfter = 1000000; app.item.checkVersion(); wait(200); verify(!app.item.outdated)
+            app.item.compareVersion('var VERSION = "99.0"'); verify(app.item.outdated); verify(findChild(app.item, "outdated").visible); snap("updated"); app.item.outdated = false
             compare(view(), Faces.facePath)
             compare(cur().face.id, "minimal")
             keyClick(Qt.Key_Left); compare(cur().face.id, "breadbin"); snap("home")

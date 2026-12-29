@@ -32,7 +32,12 @@ rpm -i --nodeps $R; ck "installing leaves the original screen alone" "$(cat $K)"
 [ -f /usr/share/harbour-faces8020/face/$V/Face.qml ] && [ -f /usr/share/harbour-faces8020/qml/Version.js ] || touch /tmp/bad
 echo "\"/usr/share/harbour-faces8020/face/0.0.1/Face.qml\"" > $K
 rpm -U --force --nodeps $R; ck "updating moves to the new face" "$(cat $K)" "\"/usr/share/harbour-faces8020/face/$V/Face.qml\""
-rpm -e harbour-faces8020; ck "removing resets the setting" "$(cat $K 2>/dev/null)" ""
+rpm -e harbour-faces8020; for P in 0.6.0 0.7.0; do [ -f /d/harbour-faces8020-$P-1.noarch.rpm ] || continue
+  rpm -i --nodeps /d/harbour-faces8020-$P-1.noarch.rpm; (cd /usr/share/harbour-faces8020/face/$P && find . -type f | sort) > /tmp/files
+  rpm -U --nodeps $R; ck "updating from $P succeeds" "$(rpm -q --qf "%{version}" harbour-faces8020)" "$V"
+  ck "every file of $P can still be read" "$(cd /usr/share/harbour-faces8020/face/$P && while read f; do cat $f > /dev/null 2>&1 || echo $f; done < /tmp/files)" ""
+  rpm -e harbour-faces8020; done
+echo "\"/usr/share/harbour-faces8020/face/0.0.1/Face.qml\"" > $K; chmod 666 $K; rpm -i --nodeps $R; rpm -e harbour-faces8020; ck "removing resets the setting" "$(cat $K 2>/dev/null)" ""
 ck "and our own settings" "$(tail -1 /tmp/db/resets)" "reset -f /apps/faces8020/"
 rpm -i --nodeps $R; echo "\"/home/x/other.qml\"" > $K; rpm -e harbour-faces8020; ck "someone else s face survives removal" "$(cat $K)" "\"/home/x/other.qml\""
 [ ! -e /usr/share/harbour-faces8020 ] || touch /tmp/bad

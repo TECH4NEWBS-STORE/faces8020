@@ -35,6 +35,8 @@ This relies on how Sailfish OS 5.3 works today; an OS update could change it.
 - `./build.sh` → `dist/harbour-faces8020-<version>-1.noarch.rpm` (podman)
 - `test/run.sh`: the app and every face, headless in Qt 5.6 with stand-ins for the phone's modules; pictures in `test/out`
 - `test/rpm.sh`: install, update and remove the RPM with a fake dconf
+- `test/update.sh`: replaces the package under a face that is still running. After each release, add its version to the list in
+  the spec so its folder keeps working
 - New face: an entry in `PRESETS` in `face/Themes.js`. New layout: a file in `face/layouts/` and a line in `LAYOUTS`.
 
 ## Credits
